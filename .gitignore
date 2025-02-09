@@ -6,30 +6,32 @@ nbproject/configs/
 nbbuild/
 dist/
 build/
-!build/classes/ # Excepto esta si deseas incluir código compilado (no recomendado)
+!build/classes/ 
 
-# Archivos generados por compilación
+nbproject/
+
+
 *.class
 *.jar
 *.war
 *.ear
 *.zip
 
-# Archivos de configuración específicos del usuario
+
 *.log
 *.out
 *.tmp
 *.bak
 
-# Configuración de IntelliJ IDEA (si usas más de un IDE)
+
 .idea/
 *.iml
 
-# Configuración de Eclipse (si importas el proyecto en Eclipse)
+
 .project
 .classpath
 .settings/
 
-# Archivos del sistema operativo (macOS, Windows, Linux)
+
 .DS_Store
 Thumbs.db
