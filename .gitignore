@@ -1,4 +1,4 @@
-# Archivos generados automáticamente por NetBeans
+/nbproject
 nbproject/private/
 nbproject/Makefile-*
 nbproject/Package-*
@@ -8,7 +8,7 @@ dist/
 build/
 !build/classes/ 
 
-nbproject/
+
 
 
 *.class
