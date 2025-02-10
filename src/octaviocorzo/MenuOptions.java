@@ -106,11 +106,10 @@ public class MenuOptions {
                     wordsOptions.InsertWord();
                     break;
                 case 2:
-                    System.out.println("Opcion 2");
+                    wordsOptions.editWord();
                     break;
                 case 3:
-                    System.out.println("Gracias por jugar");
-                    System.exit(0);
+                    wordsOptions.deleteWord();
                     break;
                 case 4:
                     return;
