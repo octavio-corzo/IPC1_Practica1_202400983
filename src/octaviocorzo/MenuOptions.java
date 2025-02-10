@@ -11,9 +11,11 @@ public class MenuOptions {
     Scanner scanner = new Scanner(System.in);
 
     String userName;
+    int option = 0;
 
     WordsOptions wordsOptions = new WordsOptions();
-    int option = 0;
+    
+    GameOptions gameOptions = new GameOptions(wordsOptions);
 
     public void menuPrincipal() {
         String menuOption;
@@ -46,7 +48,7 @@ public class MenuOptions {
             menuOption = scanner.nextLine();
 
             if (menuOption.isEmpty()) {
-                System.out.println("Esta vacío ingrese una opción.");
+                System.out.println("Esta vacío ingrese una opcion.");
                 continue;
             }
 
@@ -62,7 +64,7 @@ public class MenuOptions {
                     wordsMenu();
                     break;
                 case 2:
-                    System.out.println("Opcion 2");
+                    gameOptions.displayWordsAndTarget();
                     break;
                 case 3:
                     System.out.println("Gracias por jugar");
@@ -84,13 +86,13 @@ public class MenuOptions {
             System.out.println("1. Insertar palabra");
             System.out.println("2. Modificar palabra");
             System.out.println("3. Eliminar palabra");
-            System.out.println("4. Volver al menú principal");
+            System.out.println("4. Volver al menu principal");
             System.out.print("Seleccione una opcion: ");
 
             wordsMenuOption = scanner.nextLine();
 
             if (wordsMenuOption.isEmpty()) {
-                System.out.println("Esta vacío ingrese una opción.");
+                System.out.println("Esta vacío ingrese una opcion.");
                 continue;
             }
 
