@@ -25,7 +25,7 @@ public class WordsOptions {
 
         while (wordsCounter < words.length) {
             System.out.print("Ingrese la palabra a agregar: ");
-            String word = scanner.nextLine().trim();
+            String word = scanner.nextLine().trim().toUpperCase();
 
             if (wordValidation(word)) {
                 words[wordsCounter] = word;
@@ -59,7 +59,7 @@ public class WordsOptions {
         }
 
         System.out.print("Ingrese la palabra que desea modificar: ");
-        oldWord = scanner.nextLine().trim();
+        oldWord = scanner.nextLine().trim().toUpperCase();
         
         
         index = findWord(oldWord);
@@ -83,6 +83,7 @@ public class WordsOptions {
         
     }
     
+    // Funcion para eliminar la palabra.
     public void deleteWord(){
         //Variable para la palabra que se quiere eliminar
         String wordToDelete;
