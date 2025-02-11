@@ -44,6 +44,10 @@ public class MenuOptions {
             System.out.println("|-------------------------------|");
             System.out.println("|---3. Terminar partida---------|");
             System.out.println("|-------------------------------|");
+            System.out.println("|---4. Historial de partidas----|");
+            System.out.println("|---5. Puntuaciones mas altas---|");
+            System.out.println("|---6. Informacion del alumno---|");
+            System.out.println("|-------------------------------|");
 
             menuOption = scanner.nextLine();
 
@@ -70,6 +74,11 @@ public class MenuOptions {
                     System.out.println("Gracias por jugar");
                     System.exit(0);
                     break;
+                case 4:
+                    System.out.println("");
+                case 6:
+                    StudentInfo();
+                    return;
                 default:
                     System.out.println("Haz elegido una opcion no valida");
             }
@@ -122,6 +131,13 @@ public class MenuOptions {
 
         } while (option != 4);
 
+    }
+    
+    public void StudentInfo(){
+        System.out.println("|------ Informacion del estudiante ------|");
+        System.out.println("Nombre: Octavio Alejandro Corzo Reyes");
+        System.out.println("Carnet: 202400983");
+        System.out.println("Seccion: A");
     }
 
 }

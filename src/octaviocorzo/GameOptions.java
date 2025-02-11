@@ -16,6 +16,9 @@ public class GameOptions {
 
     //Variable para guardar los puntos conseguidos por el usuario
     int score;
+    
+    //Variable donde guardo la cantidad de veces que el usuario ha tenido errores.
+    int defeat = 0;
 
     boolean gameActive;
 
@@ -24,7 +27,7 @@ public class GameOptions {
     public GameOptions(WordsOptions wordsOptions) {
         this.wordsOptions = wordsOptions;
         this.board = new Board();
-        this.score = 0;
+        this.score = 25;
         this.gameActive = true;
     }
 
@@ -60,6 +63,12 @@ public class GameOptions {
 
                 continue;
             }
+            
+            if(defeat == 4){
+                gameActive = false;
+                System.out.println("Haz perdido el juego :(");
+                continue;
+            }
 
             if (Arrays.asList(wordsOptions.words).contains(foundWord)) {
                 board.markWord(foundWord);
@@ -72,11 +81,13 @@ public class GameOptions {
             } else {
                 if (score == 0) {
                     score += 0;
-
+                    defeat++;
                     System.out.println("Esa palabra no está en el tablero.");
                     System.out.println("Puntos actuales: " + score);
+                    
                 } else if (score > 0) {
                     score -= 5;
+                    defeat++;
                     System.out.println("Esa palabra no está en el tablero.");
                     System.out.println("Puntos actuales: " + score);
                 }
