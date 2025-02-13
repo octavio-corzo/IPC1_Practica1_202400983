@@ -144,7 +144,16 @@ public class GameOptions {
         // Ordenar la lista nuevamente
         showScores();
     }
-
+    
+    public void gameHistory(){
+        System.out.println("El historial de partidas es el siguiente:");
+        System.out.println("Usuario: " + userName);
+        System.out.println("Puntos obtenidos: " + score);
+        System.out.println("Cantidad de fallos: " + defeat);
+        System.out.println("Palabras encontradas: " + numberWord);
+    }
+    
+    
     public void gameComplete() {
         if (wordsOptions.numberWords == numberWord) {
             gameActive = false;

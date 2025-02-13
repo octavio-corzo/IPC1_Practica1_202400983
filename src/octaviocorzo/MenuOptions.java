@@ -72,7 +72,7 @@ public class MenuOptions {
                     System.exit(0);
                     break;
                 case 4:
-                    System.out.println("");
+                    gameOptions.gameHistory();
                     break;
                 case 5:
                     gameOptions.addPlayerScore();
