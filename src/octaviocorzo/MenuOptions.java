@@ -75,11 +75,11 @@ public class MenuOptions {
                     gameOptions.gameHistory();
                     break;
                 case 5:
-                    gameOptions.addPlayerScore();
+                    gameOptions.showScores();
                     break;
                 case 6:
                     StudentInfo();
-                    return;
+                    break;
                 default:
                     System.out.println("Haz elegido una opcion no valida");
             }

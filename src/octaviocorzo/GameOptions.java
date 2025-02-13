@@ -83,7 +83,7 @@ public class GameOptions {
 
             if (Arrays.asList(wordsOptions.words).contains(foundWord)) {
                 board.markWord(foundWord);
-                score += 10;
+                score += foundWord.length();
                 numberWord++;
                 System.out.println("Palabra encontrada, bien hecho!");
                 board.printBoard();
@@ -122,6 +122,8 @@ public class GameOptions {
 
             }
         }
+        
+        addPlayerScore();
 
         System.out.println("Lista de mayores punteos:");
         for (String[] player : players) {
@@ -141,8 +143,6 @@ public class GameOptions {
         newPlayers[players.length] = new String[]{userName, String.valueOf(score)};
         players = newPlayers;
 
-        // Ordenar la lista nuevamente
-        showScores();
     }
     
     public void gameHistory(){

@@ -20,7 +20,7 @@ public class WordsOptions {
         System.out.println("Ingresa el número de palabras que quieres agregar:");
         numberWords = scanner.nextInt();
         scanner.nextLine();
-
+        
         words = new String[numberWords];
 
         while (wordsCounter < words.length) {
