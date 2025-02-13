@@ -14,8 +14,6 @@ public class MenuOptions {
     int option = 0;
 
     WordsOptions wordsOptions = new WordsOptions();
-    
-    GameOptions gameOptions = new GameOptions(wordsOptions);
 
     public void menuPrincipal() {
         String menuOption;
@@ -24,13 +22,12 @@ public class MenuOptions {
         userName = scanner.nextLine();
 
         // Validación nombre del usuario
-        do {
-            if (userName.isEmpty()) {
-                System.out.println("ingresa tu nombre de usuario antes de continuar:");
-                userName = scanner.nextLine();
-            }
+        while (userName.isEmpty()) {
+            System.out.println("Ingresa tu nombre de usuario antes de continuar:");
+            userName = scanner.nextLine();
+        }
 
-        } while (userName.isEmpty());
+        GameOptions gameOptions = new GameOptions(wordsOptions, userName);
 
         //Menú principal
         do {
@@ -76,6 +73,10 @@ public class MenuOptions {
                     break;
                 case 4:
                     System.out.println("");
+                    break;
+                case 5:
+                    gameOptions.addPlayerScore();
+                    break;
                 case 6:
                     StudentInfo();
                     return;
@@ -89,7 +90,7 @@ public class MenuOptions {
     //Menu para las palabras
     public void wordsMenu() {
         String wordsMenuOption;
-        
+
         do {
             System.out.println("\n|--- Menu de Palabras ---|");
             System.out.println("1. Insertar palabra");
@@ -132,8 +133,8 @@ public class MenuOptions {
         } while (option != 4);
 
     }
-    
-    public void StudentInfo(){
+
+    public void StudentInfo() {
         System.out.println("|------ Informacion del estudiante ------|");
         System.out.println("Nombre: Octavio Alejandro Corzo Reyes");
         System.out.println("Carnet: 202400983");

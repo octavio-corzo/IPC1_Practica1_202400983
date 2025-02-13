@@ -9,6 +9,7 @@ public class GameOptions {
 
     public WordsOptions wordsOptions;
     public Board board;
+    public MenuOptions menuOptions = new MenuOptions();
 
     //Variable donde guardo la palabra que ingresa el usuario cuando esta jugando
     String foundWord;
@@ -16,19 +17,29 @@ public class GameOptions {
 
     //Variable para guardar los puntos conseguidos por el usuario
     int score;
-    
+
     //Variable donde guardo la cantidad de veces que el usuario ha tenido errores.
     int defeat = 0;
 
     boolean gameActive;
+    
+    String userName;
+
+    // Lista con las mayores puntuaciones
+    String[][] players = {
+        {"Manuel", "30"},
+        {"Juan", "25"},
+        {"Orlando", "45"},
+        {"Luis", "40"},};
 
     Scanner scanner = new Scanner(System.in);
 
-    public GameOptions(WordsOptions wordsOptions) {
+    public GameOptions(WordsOptions wordsOptions, String userName) {
         this.wordsOptions = wordsOptions;
         this.board = new Board();
         this.score = 25;
         this.gameActive = true;
+        this.userName = userName;
     }
 
     public void displayWordsAndTarget() {
@@ -63,8 +74,8 @@ public class GameOptions {
 
                 continue;
             }
-            
-            if(defeat == 4){
+
+            if (defeat == 4) {
                 gameActive = false;
                 System.out.println("Haz perdido el juego :(");
                 continue;
@@ -84,7 +95,7 @@ public class GameOptions {
                     defeat++;
                     System.out.println("Esa palabra no está en el tablero.");
                     System.out.println("Puntos actuales: " + score);
-                    
+
                 } else if (score > 0) {
                     score -= 5;
                     defeat++;
@@ -95,6 +106,43 @@ public class GameOptions {
             }
 
         }
+    }
+
+    public void showScores() {
+        for (int i = 0; i < players.length - 1; i++) {
+            for (int j = 0; j < players.length - 1 - i; j++) {
+                int score1 = Integer.parseInt(players[j][1]);
+                int score2 = Integer.parseInt(players[j + 1][1]);
+
+                if (score1 < score2) {
+                    String[] temp = players[j];
+                    players[j] = players[j + 1];
+                    players[j + 1] = temp;
+                }
+
+            }
+        }
+
+        System.out.println("Lista de mayores punteos:");
+        for (String[] player : players) {
+            System.out.println("Jugador: " + player[0] + " Puntaje: " + player[1]);
+        }
+    }
+    
+    public void addPlayerScore() {
+        String[][] newPlayers = new String[players.length + 1][2];
+
+        // Copiar jugadores existentes
+        for (int i = 0; i < players.length; i++) {
+            newPlayers[i] = players[i];
+        }
+
+        // Agregar el nuevo jugador
+        newPlayers[players.length] = new String[]{userName, String.valueOf(score)};
+        players = newPlayers;
+
+        // Ordenar la lista nuevamente
+        showScores();
     }
 
     public void gameComplete() {
