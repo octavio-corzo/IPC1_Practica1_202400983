@@ -44,7 +44,7 @@ public class GameOptions {
 
     public void displayWordsAndTarget() {
         if (wordsOptions.wordsCounter == 0) {
-            System.out.println("No hay palabras ingresadas aún. Agrega palabras antes de jugar.");
+            System.out.println("No hay palabras ingresadas aun. Agrega palabras antes de jugar.");
             return;
         }
 
