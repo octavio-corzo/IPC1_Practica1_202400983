@@ -1,7 +1,5 @@
 package octaviocorzo;
 
-import java.awt.BorderLayout;
-import java.util.Random;
 import java.util.Arrays;
 import java.util.Scanner;
 
@@ -22,7 +20,7 @@ public class GameOptions {
     int defeat = 0;
 
     boolean gameActive;
-    
+
     String userName;
 
     // Lista con las mayores puntuaciones
@@ -47,6 +45,8 @@ public class GameOptions {
             System.out.println("No hay palabras ingresadas aun. Agrega palabras antes de jugar.");
             return;
         }
+
+        board.resetBoard();
 
         // Mostrar todas las palabras ingresadas
         System.out.println("\nPalabras ingresadas:");
@@ -88,7 +88,13 @@ public class GameOptions {
                 System.out.println("Palabra encontrada, bien hecho!");
                 board.printBoard();
                 System.out.println("Puntos actuales: " + score);
-                gameComplete();
+
+                if (gameComplete()) {
+                    numberWord = 0;
+                    displayWordsAndTarget(); 
+                    break;
+                }
+
             } else {
                 if (score == 0) {
                     score += 0;
@@ -122,7 +128,7 @@ public class GameOptions {
 
             }
         }
-        
+
         addPlayerScore();
 
         System.out.println("Lista de mayores punteos:");
@@ -130,7 +136,7 @@ public class GameOptions {
             System.out.println("Jugador: " + player[0] + " Puntaje: " + player[1]);
         }
     }
-    
+
     public void addPlayerScore() {
         String[][] newPlayers = new String[players.length + 1][2];
 
@@ -144,22 +150,24 @@ public class GameOptions {
         players = newPlayers;
 
     }
-    
-    public void gameHistory(){
+
+    public void gameHistory() {
         System.out.println("El historial de partidas es el siguiente:");
         System.out.println("Usuario: " + userName);
         System.out.println("Puntos obtenidos: " + score);
         System.out.println("Cantidad de fallos: " + defeat);
         System.out.println("Palabras encontradas: " + numberWord);
     }
-    
-    
-    public void gameComplete() {
+
+    public boolean gameComplete() {
         if (wordsOptions.numberWords == numberWord) {
-            gameActive = false;
+            wordsOptions.clearWords();
+            board.resetBoard();
             System.out.println("Felicidades haz encontrado todas las palabras!");
             System.out.println("Punteo final: " + score);
+            return true;
         }
+        return false; 
     }
 
 }

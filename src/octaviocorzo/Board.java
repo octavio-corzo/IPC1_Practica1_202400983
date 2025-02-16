@@ -37,11 +37,11 @@ public class Board {
                 board[row][col + i] = word.charAt(i);
             }
         } else { // Vertical
-            if (row + word.length() > 17) return false; // No cabe en la columna
+            if (row + word.length() > 17) return false; 
 
             for (int i = 0; i < word.length(); i++) {
                 if (board[row + i][col] != word.charAt(i) && board[row + i][col] != (char) ('A' + random.nextInt(26))) {
-                    return false; // Si no puede colocarse, se retorna false
+                    return false; 
                 }
             }
 
@@ -51,7 +51,7 @@ public class Board {
             }
         }
 
-        return true; // Si la palabra se colocó correctamente
+        return true; 
     }
 
     public void printBoard() {
@@ -107,4 +107,14 @@ public class Board {
             }
         }
     }
+    
+    public void resetBoard() {
+    // Volver a llenar el tablero con letras aleatorias
+    for (int i = 0; i < board.length; i++) {
+        for (int j = 0; j < board[i].length; j++) {
+            board[i][j] = (char) ('A' + random.nextInt(26));
+        }
+    }
+    System.out.println("El tablero ha sido reiniciado.");
+}
 }

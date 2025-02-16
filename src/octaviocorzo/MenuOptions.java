@@ -14,6 +14,7 @@ public class MenuOptions {
     int option = 0;
 
     WordsOptions wordsOptions = new WordsOptions();
+    GameOptions gameOptions;
 
     public void menuPrincipal() {
         String menuOption;
@@ -27,7 +28,7 @@ public class MenuOptions {
             userName = scanner.nextLine();
         }
 
-        GameOptions gameOptions = new GameOptions(wordsOptions, userName);
+        gameOptions = new GameOptions(wordsOptions, userName);
 
         //Menú principal
         do {

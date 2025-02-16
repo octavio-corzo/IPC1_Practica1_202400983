@@ -145,4 +145,11 @@ public class WordsOptions {
     public boolean wordValidation(String word) {
         return word.length() >= 4 && word.length() <= 10;
     }
+       
+    //Función que resetea las palabras.
+    public void clearWords(){
+        words = new String[0];
+        wordsCounter = 0;
+        numberWords = 0;
+    }
 }
